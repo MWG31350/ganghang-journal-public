@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, List, LockOpen } from "l
 import { Link, useParams } from "react-router";
 import type { IssueContent } from "@contracts/journal-content";
 import { ContentBlock } from "@/components/journal/ContentBlocks";
+import { IssueViewCount } from "@/components/Analytics";
 import { IssueCover } from "@/components/journal/IssueCover";
 import { findIssueBySlug, issues } from "@/data/journal";
 
@@ -46,7 +47,7 @@ export default function IssueDetail() {
     <article className="issue-page">
       <header className={`issue-hero issue-hero-${issue.coverTheme}`}>
         <div className="site-container issue-hero-grid">
-          <div className="issue-hero-copy"><Link to="/issues" className="issue-back"><ArrowLeft aria-hidden="true" size={15} />期刊档案</Link><p className="eyebrow">{issue.issueLabel}{issue.volumeLabel ? ` · ${issue.volumeLabel}` : ""}</p><h1>{issue.title.split("，").map((line, index, lines) => <span key={line}>{line}{index < lines.length - 1 ? "，" : ""}</span>)}</h1><p className="issue-hero-summary">{issue.summary}</p><div className="issue-public-badge"><LockOpen aria-hidden="true" size={16} />本期公开全文</div><dl className="issue-meta"><div><CalendarDays aria-hidden="true" size={15} /><dt>统计窗口</dt><dd>{issue.window}</dd></div><div><BookOpen aria-hidden="true" size={15} /><dt>编制日期</dt><dd>{issue.compiledAt}</dd></div></dl></div>
+          <div className="issue-hero-copy"><Link to="/issues" className="issue-back"><ArrowLeft aria-hidden="true" size={15} />期刊档案</Link><p className="eyebrow">{issue.issueLabel}{issue.volumeLabel ? ` · ${issue.volumeLabel}` : ""}</p><h1>{issue.title.split("，").map((line, index, lines) => <span key={line}>{line}{index < lines.length - 1 ? "，" : ""}</span>)}</h1><p className="issue-hero-summary">{issue.summary}</p><div className="issue-access-line"><div className="issue-public-badge"><LockOpen aria-hidden="true" size={16} />本期公开全文</div><IssueViewCount slug={issue.slug} variant="detail" /></div><dl className="issue-meta"><div><CalendarDays aria-hidden="true" size={15} /><dt>统计窗口</dt><dd>{issue.window}</dd></div><div><BookOpen aria-hidden="true" size={15} /><dt>编制日期</dt><dd>{issue.compiledAt}</dd></div></dl></div>
           <IssueCover issue={issue} className="issue-hero-cover" />
         </div>
       </header>

@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { ArrowUpRight } from "lucide-react";
 import type { CoverTheme, IssueListItem } from "@contracts/journal-content";
+import { IssueViewCount } from "@/components/Analytics";
 
 function CoverArtwork({ theme }: { theme: CoverTheme }) {
   if (theme === "green") {
@@ -70,7 +71,7 @@ export function IssueCard({ issue, priority = false }: { issue: IssueListItem; p
         <div className="issue-card-meta"><span>{issue.issueNumber}</span><span>{issue.newsCount} 条动态</span></div>
         <h3><Link to={`/issues/${issue.slug}`}>{issue.title}</Link></h3>
         <p>{issue.summary}</p>
-        <div className="issue-card-footer"><span>{issue.sectionCount} 个内容板块</span><Link to={`/issues/${issue.slug}`}>查看目录并阅读 <ArrowUpRight aria-hidden="true" size={16} /></Link></div>
+        <div className="issue-card-footer"><span className="issue-card-facts"><span>{issue.sectionCount} 个内容板块</span><IssueViewCount slug={issue.slug} /></span><Link to={`/issues/${issue.slug}`}>查看目录并阅读 <ArrowUpRight aria-hidden="true" size={16} /></Link></div>
       </div>
     </article>
   );

@@ -60,13 +60,14 @@ https://你的GitHub用户名.github.io/ganghang-journal-public/
 
 每次新期号发布：
 
-1. 更新 `contracts/content/issues.json`。
-2. 执行 `npm run check:content`、`npm run check`、`npm run lint` 和 `npm run build`。
-3. 本地预览并核对桌面、手机和全部目录链接。
-4. 用 GitHub Desktop 在静态公开仓库提交并 Push。
-5. 等 Actions 显示成功后，再检查公开网址。
+1. 双击 `启动期刊更新工具.bat`，拖入 DOCX 或文字型 PDF。
+2. 核对并编辑期号信息，展开全文检查动态、表格、公开边界和跨页续行。
+3. 点击“检查并更新本地网站”，由工具更新 `contracts/content/issues.json` 并执行内容检查、TypeScript 检查和静态构建。
+4. 打开本地成品预览，核对封面、目录、全文、搜索和筛选。
+5. 用 GitHub Desktop 在静态公开仓库填写 Summary，人工 Commit 并 Push。
+6. 等 Actions 显示成功后，再检查公开网址。
 
-后续附件仍按“附件整理→内容核对→更新网站”处理。公开仓库只接收最终审核后的公开 JSON，不上传原始附件或内部编辑稿。
+逐步安装与操作见 [本地期刊更新工具详细说明](LOCAL_UPDATER.md)。公开仓库只接收最终审核后的公开 JSON 和工具源码，不上传原始附件或内部编辑稿。
 
 ## 6. 回滚
 

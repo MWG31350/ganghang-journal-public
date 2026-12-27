@@ -494,6 +494,11 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 .issue-hero h1 { margin-bottom: 22px; color: var(--issue-fg); font-size: clamp(42px, 10vw, 72px); }
 .issue-hero-summary { max-width: 660px; color: color-mix(in srgb, var(--issue-fg) 80%, transparent); font-size: 15px; line-height: 1.9; }
 .issue-public-badge { display: inline-flex; align-items: center; gap: 8px; margin-block: 8px 28px; padding: 5px 10px; border: 1px solid color-mix(in srgb, var(--issue-fg) 35%, transparent); color: var(--issue-fg); font-size: 11px; }
+.issue-access-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; }
+.issue-access-line .issue-public-badge { margin-right: 0; }
+.issue-view-count { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 11px; line-height: 1.6; white-space: nowrap; }
+.issue-view-count-detail { margin-block: 8px 28px; color: var(--issue-fg); }
+.issue-card-facts { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 .issue-meta { display: grid; gap: 10px; margin: 0; padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--issue-fg) 25%, transparent); }
 .issue-meta > div { display: grid; grid-template-columns: 20px 70px 1fr; align-items: center; gap: 5px; font-size: 11px; }
 .issue-meta svg { color: var(--issue-accent); }

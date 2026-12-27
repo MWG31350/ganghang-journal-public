@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="local-token" content="__LOCAL_TOKEN__" />
+  <title>港航半月刊｜本地期刊更新工具</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div><span class="seal">港</span><span><strong>港航半月刊</strong><small>本地期刊更新工具</small></span></div>
+    <span class="local-badge">仅在本机运行 · 原稿不上传外部服务</span>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">LOCAL EDITORIAL WORKSPACE</p>
+      <h1>从一份原稿，<br>到一期可公开阅读的刊物。</h1>
+      <p>拖入 DOCX 或 PDF，先核对自动整理结果，再更新本地期刊档案。确认发布前，原文件不会写入网站。</p>
+      <ol class="steps"><li><span>01</span>上传解析</li><li><span>02</span>核对预览</li><li><span>03</span>本地构建</li><li><span>04</span>GitHub 发布</li></ol>
+    </section>
+
+    <section class="workspace" id="upload-panel">
+      <div class="panel-heading"><span>第一步</span><h2>选择本期原稿</h2></div>
+      <label class="dropzone" id="dropzone">
+        <input id="file-input" type="file" accept=".docx,.pdf" />
+        <strong>拖入 Word／PDF，或点击选择文件</strong>
+        <span>支持 DOCX、含可提取文字和表格的 PDF，最大 40 MiB；旧版 DOC 请先另存为 DOCX</span>
+      </label>
+      <div class="catalog-line"><span id="catalog-status">正在读取本地档案…</span><span id="node-status"></span></div>
+      <div id="busy" class="busy" hidden>正在解析正文、表格和跨页动态，请不要关闭窗口…</div>
+      <div id="message" role="alert" hidden></div>
+    </section>
+
+    <section id="review" hidden>
+      <div class="review-heading"><div><p class="eyebrow">REVIEW BEFORE PUBLISHING</p><h2>第二步：核对本期信息</h2></div><button id="restart" class="text-button" type="button">重新选择文件</button></div>
+      <div id="warnings" class="warnings"></div>
+      <div class="review-grid">
+        <form id="metadata-form" class="metadata" onsubmit="return false">
+          <div class="panel-heading"><span>可编辑信息</span><h3>刊头与封面</h3></div>
+          <label>期号<input name="issueNumber" required /></label>
+          <label>网页标识 slug<input name="slug" required pattern="[a-z0-9-]+" /><small>小写英文、数字和短横线；已有 slug 会触发替换确认</small></label>
+          <label>本期主题标题<input name="title" required maxlength="255" /></label>
+          <label>本期摘要<textarea name="summary" rows="5" required></textarea></label>
+          <div class="two-columns"><label>封面主题<select name="coverTheme"><option value="green">绿色续航</option><option value="routes">航线网络</option><option value="momentum">趋势动量</option></select></label><label>英文刊头<input name="englishTitle" required /></label></div>
+          <div class="two-columns"><label>英文期号<input name="issueLabel" required /></label><label>网页发布日期<input name="publishDate" type="date" required /></label></div>
+          <div class="two-columns"><label>统计窗口<input name="window" required /></label><label>编制日期<input name="compiledAt" required /></label></div>
+        </form>
+        <aside class="review-summary">
+          <span>自动整理结果</span><strong id="review-title"></strong>
+          <dl><div><dt>公开板块</dt><dd id="section-count"></dd></div><div><dt>港航动态</dt><dd id="news-count"></dd></div><div><dt>原始文件</dt><dd id="filename"></dd></div></dl>
+          <p>正文和表格暂以解析结果为准。若发现跨页错位，请修正原稿后重新上传，不要直接发布。</p>
+        </aside>
+      </div>
+
+      <section class="content-preview">
+        <div class="panel-heading"><span>全文预览</span><h3>板块、目录与动态</h3></div>
+        <div id="intro-preview"></div>
+        <div id="sections-preview"></div>
+      </section>
+
+      <section class="publish-panel">
+        <div class="panel-heading"><span>第三步</span><h2>确认后更新本地档案</h2></div>
+        <label class="check"><input type="checkbox" id="check-data" />我已核对动态数量、数据口径、PDF 跨页表格和引号。</label>
+        <label class="check"><input type="checkbox" id="check-public" />我确认正文、署名和相关信息允许公开，不含内部说明或不必要个人信息。</label>
+        <label class="check"><input type="checkbox" id="check-layout" />我已查看板块和动态预览，本期标题、摘要、封面与发布日期准确。</label>
+        <label class="check replace-check" id="replace-wrap" hidden><input type="checkbox" id="allow-replace" />该 slug 已存在，我确认用本期内容替换同期档案。</label>
+        <div class="publish-actions"><button id="download" class="secondary" type="button">下载核对 JSON</button><button id="publish" class="primary" type="button">检查并更新本地网站</button></div>
+        <p class="publish-note">工具会先写入本地内容并执行内容检查、类型检查和网站构建；任一步失败都会恢复原档案。不会自动 Commit 或 Push。</p>
+        <div id="publish-result" hidden></div>
+      </section>
+    </section>
+  </main>
+  <footer>本地工具只处理当前项目。关闭启动时出现的命令窗口，即可停止服务。</footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

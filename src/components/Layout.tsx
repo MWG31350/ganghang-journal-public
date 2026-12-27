@@ -13,7 +13,7 @@ const navItems = [
 const seo: Record<string, { title: string; description: string }> = {
   "/": {
     title: "港航半月刊｜港口与航运领域的独立专业读物",
-    description: "《港航半月刊》已上线三期完整内容，提供独立主题封面、期号目录、在线阅读与个人及机构订阅登记。",
+    description: "《港航半月刊》已上线三期完整公开内容，提供独立主题封面、期号目录、在线阅读与阅读统计。",
   },
   "/issues": {
     title: "期刊档案｜港航半月刊",

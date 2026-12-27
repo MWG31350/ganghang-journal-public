@@ -30,6 +30,8 @@ jobs:
       - run: npm run build
         env:
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
+          # 可选阅读统计：在仓库 Actions Variables 中设置站点代码，留空则完全关闭。
+          VITE_GOATCOUNTER_CODE: ${{ vars.VITE_GOATCOUNTER_CODE }}
       - run: npm run check:source
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

@@ -20,6 +20,7 @@ Node.js 后端、MySQL、Kimi OAuth 和订单预留结构已移至单独的**全
 - 每期独立主题封面、关键数字、导读、章节目录和动态直达链接。
 - 动态地域筛选、关键词搜索、批量展开；数据表适配桌面和手机。
 - 关于刊物、编辑方法、统计口径、公开边界与版权说明。
+- 可选的逐期阅读统计：后台趋势、期号累计阅读人次，默认关闭且不要求读者登录。
 - 后续期号档案、内容更新流程与合作交流说明。
 - HashRouter 静态路由、SEO 描述和基础 PWA 支持。
 
@@ -56,6 +57,8 @@ contracts/content/issues.json  公开期号内容
 contracts/journal-content.ts   内容类型
 public/                        图标、PWA 和静态回退页
 scripts/                       附件导入、内容校验与源码安全检查
+updater/                       本机 DOCX／PDF 解析、核对页面与发布服务
+启动期刊更新工具.bat            Windows 一键检查环境并启动本地工具
 src/data/journal.ts            本地期号读取与列表统计
 src/pages/                     首页、档案、全文、更新和关于页面
 .github/workflows/             自动检查与 GitHub Pages 发布
@@ -63,26 +66,29 @@ docs/                          发布、内容维护与安全说明
 .env.example                   可选部署子路径示例，不含秘密
 ```
 
-## 内容更新
+## 内容更新（推荐：本地期刊更新工具）
 
-公开内容以 `contracts/content/issues.json` 为准。新增期号后执行：
+Windows 用户直接双击项目根目录的 **`启动期刊更新工具.bat`**。首次运行会检查 Python、Node.js 并按已有清单安装依赖，随后自动打开 `http://127.0.0.1:8765/`。
 
-```bash
-npm run check:content
-npm run check
-npm run build
-```
+在浏览器中拖入 DOCX 或文字型 PDF，即可进行：
 
-内容校验会检查期号 slug、板块和动态标识、必填字段、封面主题及内部编辑板块是否误公开。原始 DOCX／PDF 放在已被 Git 忽略的 `imports/`，不要上传 GitHub。
+1. 自动识别期号、公开板块、七列动态、数据表和跨页续行；
+2. 编辑标题、摘要、slug、英文刊头、封面主题、统计窗口和发布日期；
+3. 展开全文，人工核对动态数量、数据口径、公开边界和跨页内容；
+4. 更新 `contracts/content/issues.json`，自动执行内容检查、TypeScript 检查和静态构建；
+5. 打开本地成品预览，再由用户在 GitHub Desktop 中 Commit、Push。
 
-`scripts/import_issues.py` 是当前三份原始附件的专用导入脚本，不是网站自助上传后台。可选依赖：
+工具只监听本机，原稿不会上传外部服务，也不会自动提交或发布。扫描版 PDF 必须先可靠 OCR。完整安装和逐步操作见 **[本地期刊更新工具详细说明](docs/LOCAL_UPDATER.md)**。
 
-```bash
-python3 -m pip install -r scripts/requirements.txt
-python3 scripts/import_issues.py
-```
+公开内容以 `contracts/content/issues.json` 为准。内容校验会检查期号 slug、板块和动态标识、必填字段、封面主题及内部编辑板块是否误公开。原始 DOCX／PDF 不要上传 GitHub。
 
-脚本会覆盖 `contracts/content/issues.json`，后续新期号若结构变化，需要调整脚本或人工核对 JSON。详细流程见 [内容维护说明](docs/CONTENT.md)。
+`scripts/import_issues.py` 仅保留为当前三份原始附件的专用初始化脚本，不是后续期号的推荐更新方式，也不是公网上传后台。通用维护口径见 [内容维护说明](docs/CONTENT.md)。
+
+## 可选：逐期阅读统计
+
+项目支持 GoatCounter 访问统计。配置站点代码后，可按期号查看 `/issues/期号slug` 的访问趋势，并在首页、档案卡片和期号正文显示累计阅读人次；未配置时不加载统计脚本，也不发送统计数据。
+
+阅读人次是访问口径，不等于实名去重人数，且可能受广告拦截、会话规则和公开计数缓存影响。启用步骤、公开计数开关和验收方法见 [逐期阅读统计说明](docs/ANALYTICS.md)。
 
 ## GitHub Pages 免费发布
 
@@ -98,6 +104,8 @@ https://你的GitHub用户名.github.io/仓库名/
 
 ## 文档
 
+- [逐期阅读统计说明](docs/ANALYTICS.md)
+- [本地期刊更新工具详细说明](docs/LOCAL_UPDATER.md)
 - [GitHub Pages 发布说明](docs/GITHUB_PAGES.md)
 - [内容维护说明](docs/CONTENT.md)
 - [安全检查说明](docs/SECURITY.md)

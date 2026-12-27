@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from "react-router";
 import { PageShell, RouteEffects } from "@/components/Layout";
+import { AnalyticsTracker } from "@/components/Analytics";
 import About from "@/pages/About";
 import Home from "@/pages/Home";
 import IssueDetail from "@/pages/IssueDetail";
@@ -12,6 +13,7 @@ export default function App() {
   return (
     <PageShell>
       <RouteEffects />
+      <AnalyticsTracker />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/issues" element={<Issues />} />

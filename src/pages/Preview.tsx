@@ -7,7 +7,7 @@ import { issues } from "@/data/journal";
 export default function Preview() {
   return (
     <>
-      <PageIntro eyebrow="ONLINE READING / 在线阅读" title="从三期真实内容开始读起。" description="选择期号，先查看完整目录，再进入数据、动态与跟踪事项。当前三期均开放全文，无需登录。" aside="3 期公开全文\n支持手机与电脑阅读\n不提供网盘下载" />
+      <PageIntro eyebrow="ONLINE READING / 在线阅读" title="从三期真实内容开始读起。" description="选择期号，先查看完整目录，再进入数据、动态与跟踪事项。当前三期均开放全文，无需登录。" aside={"3 期公开全文\n支持手机与电脑阅读\n不提供网盘下载"} />
       <section className="section-block reading-library">
         <div className="site-container">
           <div className="open-reading-note"><LockOpen aria-hidden="true" size={24} /><div><h2>公开全文阅读</h2><p>当前网站以公开成果展示为定位，所有已发布期号均可直接阅读，无需注册、登录或提供个人信息。</p></div></div>

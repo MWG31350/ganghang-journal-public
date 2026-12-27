@@ -41,6 +41,7 @@ backup/
 exports/
 user-data/
 imports/
+contracts/content/*.tmp
 # Versioned DDL is source code: do not ignore db/migrations/*.sql
 
 # Logs and test artifacts
@@ -76,3 +77,9 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+!.env.sample
+!.env.template
+.kimix-website.json
+.kimix-artifact.json
+.kimix-arti/
+.kimix-private-*

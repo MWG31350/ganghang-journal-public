@@ -11,7 +11,7 @@ const updateSteps = [
 export default function Updates() {
   return (
     <>
-      <PageIntro eyebrow="CONTENT UPDATES / 内容更新" title="持续归档，也欢迎专业交流。" description="当前网站用于公开展示阶段性港航信息整理与研究成果。后续期号将在整理、核对后进入档案，无需注册或订阅。" aside="公开全文 · 持续归档\n不设置付费订阅\n不收集个人信息" />
+      <PageIntro eyebrow="CONTENT UPDATES / 内容更新" title="持续归档，也欢迎专业交流。" description="当前网站用于公开展示阶段性港航信息整理与研究成果。后续期号将在整理、核对后进入档案，无需注册或订阅。" aside={"公开全文 · 持续归档\n不设置付费订阅\n不收集个人信息"} />
       <section className="section-block service-section">
         <div className="site-container service-grid">
           <div><p className="eyebrow">后续如何更新</p><h2>从原始刊物，<br />到可回看的网页档案。</h2><p>继续采用“附件整理→内容核对→更新网站”的方式，保持封面、目录、数据表和动态结构一致。</p></div>

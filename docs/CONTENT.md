@@ -14,27 +14,30 @@
 
 封面主题当前支持 `green`、`routes`、`momentum`。如果以后增加新主题，需要同步更新共享类型和封面组件，而不是只写一个未实现的名称。
 
+## 推荐更新方式：本地期刊更新工具
+
+Windows 用户双击根目录 `启动期刊更新工具.bat`，在浏览器中完成“上传 DOCX／PDF→核对元数据和全文→更新本地网站→成品预览”。工具只监听本机，原稿不发送外部服务；发布失败会恢复原 `issues.json`，且不会自动 Commit 或 Push。
+
+完整安装、字段填写、七列表格要求、人工核对和 GitHub Desktop 操作见 [本地期刊更新工具详细说明](LOCAL_UPDATER.md)。扫描版 PDF 不能直接当作可靠文字型 PDF 发布，跨页动态必须同时核对条数和每个字段的完整性。
+
 ## 固定更新流程
 
-1. 原始 DOCX／PDF 保存在本地 `imports/`，该目录不会进入 Git。
-2. 结构化提取正文和表格，处理 PDF 跨页动态。
+1. 原始 DOCX／PDF 保存在本地仓库之外，或放在已被 Git 忽略的 `imports/`。
+2. 通过本地工具结构化提取正文和表格，处理 PDF 跨页动态。
 3. 核对期号、动态数量、序号、统计窗口、引号和表格列对应关系。
 4. 区分公开正文与内部编辑材料，不恢复 `excluded`、`sources` 板块。
-5. 生成或选择主题封面，检查完整目录和动态锚点。
-6. 执行自动检查：
+5. 选择主题封面，检查完整目录和动态锚点。
+6. 本地工具自动执行内容检查、TypeScript 检查和静态构建；正式源码交付前还执行：
 
    ```bash
-   npm run check:content
-   npm run check
    npm run lint
-   npm run build
    npm run check:source
    ```
 
-7. 本地核对桌面和手机，再提交到静态发布分支。
+7. 本地核对成品预览，再在 GitHub Desktop 中人工提交和推送。
 8. GitHub Pages 部署完成后复验公开网址。
 
-## 当前导入脚本
+## 当前三期的初始化脚本
 
 `scripts/import_issues.py` 针对现有三份附件，默认读取 `imports/` 中的固定文件名，可通过 `JOURNAL_UPLOAD_DIR` 指定其他本地目录。
 
