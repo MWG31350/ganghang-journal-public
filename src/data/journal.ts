@@ -5,6 +5,8 @@ const catalog = [...(issueData as IssueContent[])].sort((a, b) =>
   b.publishedAt.localeCompare(a.publishedAt),
 );
 
+export const issueCatalog: readonly IssueContent[] = catalog;
+
 export const issues: IssueListItem[] = catalog.map((issue, index) => ({
   id: index + 1,
   slug: issue.slug,

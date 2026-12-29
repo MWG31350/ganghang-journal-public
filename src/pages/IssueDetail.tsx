@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, List, LockOpen } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, List, LockOpen, Share2 } from "lucide-react";
 import { Link, useParams } from "react-router";
 import type { IssueContent } from "@contracts/journal-content";
 import { ContentBlock } from "@/components/journal/ContentBlocks";
@@ -47,7 +47,7 @@ export default function IssueDetail() {
     <article className="issue-page">
       <header className={`issue-hero issue-hero-${issue.coverTheme}`}>
         <div className="site-container issue-hero-grid">
-          <div className="issue-hero-copy"><Link to="/issues" className="issue-back"><ArrowLeft aria-hidden="true" size={15} />期刊档案</Link><p className="eyebrow">{issue.issueLabel}{issue.volumeLabel ? ` · ${issue.volumeLabel}` : ""}</p><h1>{issue.title.split("，").map((line, index, lines) => <span key={line}>{line}{index < lines.length - 1 ? "，" : ""}</span>)}</h1><p className="issue-hero-summary">{issue.summary}</p><div className="issue-access-line"><div className="issue-public-badge"><LockOpen aria-hidden="true" size={16} />本期公开全文</div><IssueViewCount slug={issue.slug} variant="detail" /></div><dl className="issue-meta"><div><CalendarDays aria-hidden="true" size={15} /><dt>统计窗口</dt><dd>{issue.window}</dd></div><div><BookOpen aria-hidden="true" size={15} /><dt>编制日期</dt><dd>{issue.compiledAt}</dd></div></dl></div>
+          <div className="issue-hero-copy"><Link to="/issues" className="issue-back"><ArrowLeft aria-hidden="true" size={15} />期刊档案</Link><p className="eyebrow">{issue.issueLabel}{issue.volumeLabel ? ` · ${issue.volumeLabel}` : ""}</p><h1>{issue.title.split("，").map((line, index, lines) => <span key={line}>{line}{index < lines.length - 1 ? "，" : ""}</span>)}</h1><p className="issue-hero-summary">{issue.summary}</p><div className="issue-access-line"><div className="issue-public-badge"><LockOpen aria-hidden="true" size={16} />本期公开全文</div><IssueViewCount slug={issue.slug} variant="detail" /><Link className="issue-share-link" to={`/share/${issue.slug}`}><Share2 aria-hidden="true" size={15} />分享本期</Link></div><dl className="issue-meta"><div><CalendarDays aria-hidden="true" size={15} /><dt>统计窗口</dt><dd>{issue.window}</dd></div><div><BookOpen aria-hidden="true" size={15} /><dt>编制日期</dt><dd>{issue.compiledAt}</dd></div></dl></div>
           <IssueCover issue={issue} className="issue-hero-cover" />
         </div>
       </header>
@@ -59,7 +59,7 @@ export default function IssueDetail() {
       <div className="site-container"><IssueDirectory issue={issue} /></div>
 
       <div className="site-container issue-reading-layout">
-        <aside className="issue-toc"><span>本期目录</span><a href={`#/issues/${issue.slug}#directory`}>目录总览</a>{issue.sections.map((section) => <a href={`#/issues/${issue.slug}#${section.id}`} key={section.id}>{section.title}</a>)}<Link to="/issues">全部期号</Link></aside>
+        <aside className="issue-toc"><span>本期目录</span><a href={`#/issues/${issue.slug}#directory`}>目录总览</a>{issue.sections.map((section) => <a href={`#/issues/${issue.slug}#${section.id}`} key={section.id}>{section.title}</a>)}<Link to={`/share/${issue.slug}`}>生成分享海报</Link><Link to="/issues">全部期号</Link></aside>
         <div className="issue-content">
           {issue.sections.map((section, index) => <section className="issue-content-section" id={section.id} key={section.id}><header><span>{String(index + 1).padStart(2, "0")}</span><div><h2>{section.title}</h2>{section.description && <p>{section.description}</p>}</div></header>{section.blocks.map((block, blockIndex) => <ContentBlock block={block} key={`${section.id}-${blockIndex}`} />)}</section>)}
           <footer className="issue-source-note"><strong>阅读说明</strong><p>本页根据原始刊物文件进行网页化排版，保留原刊的数据口径与判断。相关内容用于专业研究与信息交流，数据以官方最终发布为准。</p></footer>

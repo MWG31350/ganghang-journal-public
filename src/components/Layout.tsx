@@ -2,12 +2,21 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router";
 
-const navItems = [
+const desktopNavItems = [
   { to: "/", label: "首页" },
   { to: "/issues", label: "期刊档案" },
-  { to: "/preview", label: "在线试读" },
-  { to: "/updates", label: "内容更新" },
+  { to: "/search", label: "跨期检索" },
+  { to: "/timeline", label: "事项时间线" },
+  { to: "/topics", label: "专题成果" },
   { to: "/about", label: "关于刊物" },
+];
+
+const navItems = [
+  ...desktopNavItems.slice(0, 5),
+  { to: "/preview", label: "在线试读" },
+  { to: "/share", label: "分享素材" },
+  { to: "/updates", label: "内容更新" },
+  desktopNavItems[5],
 ];
 
 const seo: Record<string, { title: string; description: string }> = {
@@ -18,6 +27,22 @@ const seo: Record<string, { title: string; description: string }> = {
   "/issues": {
     title: "期刊档案｜港航半月刊",
     description: "浏览《港航半月刊》2026年11月上、11月下与12月上期号，查看主题封面、完整目录并在线阅读。",
+  },
+  "/search": {
+    title: "全站跨期检索｜港航半月刊",
+    description: "跨期检索《港航半月刊》的期号导读、港航动态、正文数据、政策依据与影响评估，并直达原文。",
+  },
+  "/timeline": {
+    title: "重点事项跨期时间线｜港航半月刊",
+    description: "按原刊口径查看重点跟踪事项的落实情况、后续节点与真实原文出处。",
+  },
+  "/topics": {
+    title: "专题成果｜港航半月刊",
+    description: "按深圳港生产、国际航运网络、绿色航运、运价市场与供应链风险自动归档真实公开动态。",
+  },
+  "/share": {
+    title: "微信分享卡片与期号海报｜港航半月刊",
+    description: "在浏览器本机生成《港航半月刊》微信分享卡片和期号海报，二维码指向真实公开期号地址。",
   },
   "/preview": {
     title: "在线试读｜港航半月刊",
@@ -39,6 +64,12 @@ export function RouteEffects() {
     const meta = seo[location.pathname] ?? (location.pathname.startsWith("/issues/") ? {
       title: "期号阅读｜港航半月刊",
       description: "阅读《港航半月刊》正式期号。",
+    } : location.pathname.startsWith("/topics/") ? {
+      title: "专题归档｜港航半月刊",
+      description: "查看专题下的真实期号、港航动态、数据依据与影响评估。",
+    } : location.pathname.startsWith("/share/") ? {
+      title: "生成期号分享素材｜港航半月刊",
+      description: "生成带有真实期号二维码的微信卡片和分享海报。",
     } : {
       title: "页面未找到｜港航半月刊",
       description: "返回《港航半月刊》继续浏览。",
@@ -103,7 +134,7 @@ export function Header() {
             <span className="brand-type"><strong>港航半月刊</strong><small>PORT & SHIPPING REVIEW</small></span>
           </Link>
           <nav className="desktop-nav" aria-label="主导航">
-            {navItems.map((item) => (
+            {desktopNavItems.map((item) => (
               <NavLink key={item.to} to={item.to} end={item.to === "/"}>{item.label}</NavLink>
             ))}
           </nav>
@@ -144,8 +175,8 @@ export function Footer() {
           <p>以半月为节奏，持续记录港口、航运与相关产业。</p>
         </div>
         <div><h3>阅读</h3><Link to="/issues">期刊档案</Link><Link to="/preview">公开全文</Link><Link to="/about#editorial-method">编辑方法</Link></div>
-        <div><h3>产品</h3><Link to="/updates">内容更新</Link><Link to="/updates#collaboration">合作交流</Link><Link to="/about#publication-notes">公开说明</Link></div>
-        <div className="footer-status"><span>当前定位</span><strong>公开研究成果展示</strong><p>无需注册，不设置订阅表单，不收集姓名、邮箱等个人信息。</p></div>
+        <div><h3>研究工具</h3><Link to="/search">全站跨期检索</Link><Link to="/timeline">重点事项时间线</Link><Link to="/topics">专题成果</Link><Link to="/share">分享卡片与海报</Link></div>
+        <div className="footer-status"><span>当前定位</span><strong>公开研究成果展示</strong><p>无需注册，不设置订阅表单，不收集姓名、邮箱等个人信息。</p><Link to="/updates">内容更新与合作交流</Link></div>
       </div>
       <div className="site-container footer-bottom"><span>© 2026 港航半月刊</span><span>原创研究 · 公开阅读 · 持续归档</span></div>
     </footer>
